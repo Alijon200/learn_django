@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog sahifasi</title>
+    <link rel="stylesheet" href="{% static 'proyekt/style.css' %}?v=2">
+
+</head>
+<body>
+    <header>
+        <h1>So'ngi maqolalari</h1>
+        <p>Web developmentga oid maqolalar</p>
+    </header>
+
+    <main>
+        {% for post in blog_posts %}
+            <article class="post">
+                <h2>{{ post.title }}</h2>
+                <p class="date">{{ post.date }}</p>
+                <div class="content">{{ post.content }}</div>
+            </article>
+            <hr>
+        {% empty %}
+            <p>Blog postlar mavjud emas.</p>
+        {% endfor %}
+    </main>
+
+</body>
+</html>
